@@ -1,5 +1,9 @@
 # Releases
 
+## Unreleased
+
+  - Refuse opening handshakes which RFC 6455 and RFC 8441 don't allow with 400 Bad Request, instead of accepting them: a request whose `Sec-WebSocket-Version` is missing or isn't 13, an HTTP/1 request which isn't HTTP/1.1 or higher, whose method isn't `GET`, or whose `Sec-WebSocket-Key` isn't a single base64-encoded 16-byte value, and an HTTP/2 request whose method isn't `CONNECT`, unless it's an HTTP/1 opening handshake proxied over HTTP/2 which is valid. If no requested version is 13, the refusal includes `Sec-WebSocket-Version: 13`, and a refusal no longer includes negotiated extensions.
+
 ## v0.30.2
 
   - Adopt reviewed GitHub release pull requests, RubyGems Trusted Publishing, and release attestations instead of legacy certificate signing.
