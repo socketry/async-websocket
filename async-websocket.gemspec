@@ -24,6 +24,6 @@ Gem::Specification.new do |spec|
 	
 	spec.add_dependency "async-http", "~> 0.76"
 	spec.add_dependency "protocol-http", "~> 0.34"
-	spec.add_dependency "protocol-rack", "~> 0.7"
+	spec.add_dependency "protocol-rack", "~> 0.25"
 	spec.add_dependency "protocol-websocket", "~> 0.17"
 end
