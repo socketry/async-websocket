@@ -19,9 +19,9 @@ $ bundle add async-websocket
 ~~~ ruby
 #!/usr/bin/env ruby
 
-require 'async'
-require 'async/http/endpoint'
-require 'async/websocket/client'
+require "async"
+require "async/http/endpoint"
+require "async/websocket/client"
 
 USER = ARGV.pop || "anonymous"
 URL = ARGV.pop || "http://localhost:7070"
@@ -59,7 +59,9 @@ This forces the endpoint to connect using `HTTP/1.1`.
 ~~~ ruby
 endpoint = Async::HTTP::Endpoint.parse("https://remote-server.com", alpn_protocols: Async::HTTP::Protocol::HTTP11.names)
 
-Async::WebSocket::Client.connect(endpoint) do ...
+Async::WebSocket::Client.connect(endpoint) do |connection|
+	# ...
+end
 ~~~
 
 You may want to use this if the server advertises `HTTP/2` but doesn't support `HTTP/2` for WebSocket connections.
@@ -69,13 +71,13 @@ You may want to use this if the server advertises `HTTP/2` but doesn't support `
 ~~~ ruby
 #!/usr/bin/env -S falcon serve --bind http://localhost:7070 --count 1 -c
 
-require 'async/websocket/adapters/rack'
-require 'set'
+require "async/websocket/adapters/rack"
+require "set"
 
 $connections = Set.new
 
-run lambda {|env|
-	Async::WebSocket::Adapters::Rack.open(env, protocols: ['ws']) do |connection|
+run lambda{|env|
+	Async::WebSocket::Adapters::Rack.open(env, protocols: ["ws"]) do |connection|
 		$connections << connection
 		
 		while message = connection.read

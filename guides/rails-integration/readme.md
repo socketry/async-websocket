@@ -28,7 +28,7 @@ $ rails generate controller home index
 Then edit your controller implementation:
 
 ~~~ ruby
-require 'async/websocket/adapters/rails'
+require "async/websocket/adapters/rails"
 
 class HomeController < ApplicationController
 	# WebSocket clients may not send CSRF tokens, so we need to disable this check.
@@ -105,8 +105,8 @@ $ falcon serve --bind "https://localhost:3000"
 It's a bit more tricky to test this, but you can do so with the following Ruby code:
 
 ~~~ ruby
-require 'async/http/endpoint'
-require 'async/websocket/client'
+require "async/http/endpoint"
+require "async/websocket/client"
 
 endpoint = Async::HTTP::Endpoint.parse("https://localhost:3000/home/index")
 
